@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Sound Detective – The Mystery of the Stolen Melody</title>
+        <meta
+            name="description"
+            content="An interactive music-learning detective adventure. Solve acoustic mysteries, train your ears, and recover the Golden Melody!"
+        />
+        <link rel="stylesheet" href="css/game.css" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>🕵️‍♂️</text></svg>"
+        />
+    </head>
+    <body>
+        <!-- Ambient floating musical notes -->
+        <div class="floating-notes-container" aria-hidden="true">
+            <span class="floating-note" style="left: 10%; animation-delay: 0s; font-size: 32px"
+                >🎵</span
+            >
+            <span class="floating-note" style="left: 25%; animation-delay: 3s; font-size: 24px"
+                >🎼</span
+            >
+            <span class="floating-note" style="left: 42%; animation-delay: 7s; font-size: 28px"
+                >🎶</span
+            >
+            <span class="floating-note" style="left: 60%; animation-delay: 2s; font-size: 26px"
+                >♩</span
+            >
+            <span class="floating-note" style="left: 78%; animation-delay: 5s; font-size: 34px"
+                >♫</span
+            >
+            <span class="floating-note" style="left: 90%; animation-delay: 8s; font-size: 22px"
+                >♬</span
+            >
+        </div>
+
+        <!-- App Header & Heads-Up Display (HUD) -->
+        <header class="game-header">
+            <div class="brand-section" id="brandHeader" title="Return to Title">
+                <div class="brand-icon">🕵️‍♂️</div>
+                <div>
+                    <h1 class="brand-title">SOUND DETECTIVE</h1>
+                    <div class="brand-subtitle">The Mystery of the Stolen Melody</div>
+                </div>
+            </div>
+
+            <div class="hud-stats">
+                <div class="stat-badge" title="Musical Hearts (Lives Remaining)">
+                    <span class="stat-icon">❤️</span>
+                    <div class="lives-container" id="hudLives">
+                        <span class="heart-icon">❤️</span>
+                        <span class="heart-icon">❤️</span>
+                        <span class="heart-icon">❤️</span>
+                    </div>
+                </div>
+
+                <div class="stat-badge" title="Current Detective Score">
+                    <span class="stat-icon">⭐</span>
+                    <span class="score-value" id="hudScore">0</span>
+                </div>
+
+                <div class="stat-badge" title="Evidence Clues Collected">
+                    <span class="stat-icon">🗝️</span>
+                    <span id="hudClues" style="color: #ffbe3b">0/5</span>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button
+                    class="control-btn"
+                    id="btnNotebook"
+                    title="Case Notebook & Recovered Clues"
+                    aria-label="Open Case Notebook"
+                >
+                    📓
+                </button>
+                <button
+                    class="control-btn"
+                    id="btnHowToPlay"
+                    title="Field Guide & Rules"
+                    aria-label="How to Play"
+                >
+                    ❓
+                </button>
+                <button
+                    class="control-btn"
+                    id="btnMusicToggle"
+                    title="Toggle Background Music"
+                    aria-label="Toggle Background Music"
+                >
+                    🎵
+                </button>
+                <button
+                    class="control-btn"
+                    id="btnSoundToggle"
+                    title="Toggle Sound Effects"
+                    aria-label="Toggle Sound Effects"
+                >
+                    🔊
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Screens Container -->
+        <main class="main-content">
+            <!-- SCREEN 1: TITLE & SPLASH SCREEN -->
+            <section class="screen active" id="screenTitle">
+                <div class="title-screen-container">
+                    <div class="title-hero-banner">
+                        <div class="detective-avatar-splash" id="titleDetectiveAvatar">
+                            <!-- Detective SVG injected by JS or fallback -->
+                            <svg
+                                width="160"
+                                height="200"
+                                viewBox="0 0 160 200"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <rect x="52" y="142" width="22" height="48" rx="7" fill="#1f2937" />
+                                <rect x="86" y="142" width="22" height="48" rx="7" fill="#1f2937" />
+                                <path
+                                    d="M48 85 L112 85 L124 150 L36 150 Z"
+                                    fill="#d4a373"
+                                    stroke="#b58254"
+                                    stroke-width="3"
+                                />
+                                <path
+                                    d="M35 90 Q20 110 32 135"
+                                    stroke="#b58254"
+                                    stroke-width="14"
+                                    stroke-linecap="round"
+                                    fill="none"
+                                />
+                                <path
+                                    d="M100 95 Q125 110 135 90"
+                                    stroke="#c28b5e"
+                                    stroke-width="12"
+                                    stroke-linecap="round"
+                                    fill="none"
+                                />
+                                <circle
+                                    cx="140"
+                                    cy="80"
+                                    r="18"
+                                    fill="rgba(180, 230, 255, 0.45)"
+                                    stroke="#e6b800"
+                                    stroke-width="5"
+                                />
+                                <line
+                                    x1="130"
+                                    y1="92"
+                                    x2="120"
+                                    y2="108"
+                                    stroke="#8a5323"
+                                    stroke-width="6"
+                                    stroke-linecap="round"
+                                />
+                                <circle cx="137" cy="77" r="5" fill="#ffffff" opacity="0.8" />
+                                <circle cx="75" cy="58" r="32" fill="#ffd1a4" />
+                                <ellipse cx="65" cy="55" rx="5" ry="7" fill="#2d3748" />
+                                <circle cx="67" cy="53" r="2" fill="#ffffff" />
+                                <ellipse cx="85" cy="55" rx="5" ry="7" fill="#2d3748" />
+                                <circle cx="87" cy="53" r="2" fill="#ffffff" />
+                                <path
+                                    d="M68 68 Q75 75 82 68"
+                                    stroke="#2d3748"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                    fill="none"
+                                />
+                                <ellipse cx="75" cy="38" rx="46" ry="14" fill="#9c6644" />
+                                <path d="M46 38 C46 16, 104 16, 104 38 Z" fill="#b58254" />
+                                <rect x="46" y="32" width="58" height="6" fill="#ffbe3b" />
+                                <polygon points="75,85 70,105 75,120 80,105" fill="#e53e3e" />
+                            </svg>
+                        </div>
+
+                        <div class="title-text-group">
+                            <div class="game-supertitle">
+                                <span>🔍</span> SUGAR LABS / MUSIC BLOCKS SHOWCASE
+                            </div>
+                            <h2 class="game-main-title">SOUND DETECTIVE</h2>
+                            <div class="game-sub-title">The Mystery of the Stolen Melody</div>
+                        </div>
+                    </div>
+
+                    <div class="story-intro-card">
+                        <p class="story-intro-text">
+                            The <strong>Music Kingdom</strong> has fallen eerily silent! A
+                            mysterious thief known as the <em>Shadow Maestro</em> has stolen the
+                            kingdom's most sacred treasure: the <strong>Golden Melody</strong>.
+                            Without it, all instruments have lost their voices. <br /><br />
+                            Step into the shoes of <strong>Detective Clef</strong>. Travel across
+                            five realms, train your ears to crack acoustic clues, identify
+                            mysterious timbres, decode crystal melodies, and restore harmony to the
+                            realm!
+                        </p>
+                    </div>
+
+                    <div class="title-actions">
+                        <button
+                            class="btn btn-primary btn-large btn-pulse"
+                            id="btnStartInvestigation"
+                        >
+                            <span>🕵️‍♂️</span> START INVESTIGATION
+                        </button>
+                        <button class="btn btn-secondary btn-large" id="btnTitleHowToPlay">
+                            <span>📖</span> HOW TO PLAY
+                        </button>
+                    </div>
+
+                    <div class="feature-pills">
+                        <div class="feature-pill"><span>🎻</span> Timbre Identification</div>
+                        <div class="feature-pill">
+                            <span>💎</span> Ear Training & Melodic Memory
+                        </div>
+                        <div class="feature-pill"><span>🔮</span> Acoustic Discrimination</div>
+                        <div class="feature-pill"><span>⏱️</span> Rhythm & Meter Metronome</div>
+                        <div class="feature-pill"><span>👑</span> Multi-Track Vault Synthesis</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: KINGDOM MAP SCREEN -->
+            <section class="screen" id="screenMap">
+                <div class="map-header">
+                    <h2>The Music Kingdom Case Map</h2>
+                    <p>
+                        Follow the thief's acoustic trail. Select an unlocked location to begin your
+                        investigation.
+                    </p>
+                </div>
+
+                <div class="kingdom-map-grid" id="kingdomMapGrid">
+                    <!-- Case node cards rendered dynamically by Game.renderMapNodes() -->
+                </div>
+            </section>
+
+            <!-- SCREEN 3: ACTIVE LEVEL / INVESTIGATION CHAMBER -->
+            <section class="screen" id="screenLevel">
+                <div style="margin-bottom: 16px; display: flex; justify-content: flex-start">
+                    <button class="btn btn-secondary btn-small" id="btnReturnToMap">
+                        <span>🗺️</span> Return to Kingdom Map
+                    </button>
+                </div>
+
+                <div class="level-wrapper" id="levelContainer">
+                    <!-- Level content rendered dynamically by LevelManager -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals Backdrop Container -->
+        <div class="modal-backdrop" id="modalBackdrop">
+            <div id="modalContainer"></div>
+        </div>
+
+        <!-- Application Scripts -->
+        <script src="js/audio-engine.js"></script>
+        <script src="js/game-state.js"></script>
+        <script src="js/detective-art.js"></script>
+        <script src="js/level-data.js"></script>
+        <script src="js/levels.js"></script>
+        <script src="js/ui.js"></script>
+        <script src="js/game.js"></script>
+    </body>
+</html>
